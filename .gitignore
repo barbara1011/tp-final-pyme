@@ -1,0 +1,18 @@
+# Credenciales privadas
+.env
+.env.*
+!.env.example
+
+# Claves privadas SSH
+*.pem
+*.ppk
+*.key
+
+# Credenciales AWS
+.aws/
+credentials
+
+# Archivos temporales
+*.tmp
+*.log
+__pycache__/

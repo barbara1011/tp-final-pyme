@@ -2,40 +2,37 @@
 
 ## Objetivo
 
-Desarrollar una solución de Business Intelligence para una PyME de indumentaria que permita integrar, transformar y analizar los datos comerciales para facilitar la toma de decisiones.
+Demostrar el funcionamiento de una solución de Business Intelligence para una PyME de indumentaria, orientada al análisis de información comercial y a la toma de decisiones.
 
-## Funcionalidades incluidas
+## Funcionalidades incluidas en la demo
 
-- Base de datos transaccional OLTP en PostgreSQL.
-- Proceso de extracción, transformación y carga de datos (ETL).
-- Data Warehouse con modelo estrella.
-- Validación de integridad y consistencia de los datos.
-- Resumen ejecutivo de indicadores comerciales.
-- Análisis de ventas y productos.
+- Presentación del modelo transaccional OLTP y del Data Warehouse.
+- Visualización del modelo estrella.
+- Demostración del Resumen Ejecutivo.
+- Análisis de ventas, productos y categorías.
 - Análisis de clientes y comportamiento de compra.
 - Seguimiento de objetivos comerciales.
-- Filtros interactivos en Power BI.
-- Despliegue de la base de datos en AWS EC2 mediante Docker.
-- Conexión remota entre Power BI y PostgreSQL mediante un túnel SSH.
+- Utilización de filtros interactivos en Power BI.
+- Demostración de PostgreSQL funcionando en AWS.
+- Conexión remota entre Power BI y el Data Warehouse.
+- Validación de los principales indicadores comerciales.
 
-## Funcionalidades fuera del alcance
+## Actividades fuera del alcance de la demo
 
-- Sistema de facturación electrónica.
-- Plataforma de comercio electrónico.
-- Interfaz propia para el registro de ventas.
-- Predicción de ventas mediante inteligencia artificial.
-- Automatización programada del proceso ETL.
+Las siguientes actividades forman parte del proyecto, pero no serán ejecutadas nuevamente durante la demostración:
 
-## Criterios de aceptación
+- Creación de tablas y relaciones desde cero.
+- Extracción completa de los datos mediante DAX Studio.
+- Ejecución detallada de todas las transformaciones del proceso ETL.
+- Instalación y configuración de Docker y Docker Compose.
+- Configuración inicial de la infraestructura AWS.
+- Generación y restauración del respaldo de PostgreSQL.
+- Creación individual de las medidas DAX.
+- Ejecución de todas las consultas de validación.
+- Creación y configuración del repositorio GitHub.
 
-- Base de datos operativa en AWS.
-- Disponibilidad de las 37 tablas distribuidas en los esquemas staging, public y dw.
-- Consistencia de los indicadores entre OLTP, OLAP y Power BI.
-- Funcionamiento de los cuatro dashboards interactivos.
-- Disponibilidad del código, respaldo y documentación en GitHub.
+Estas actividades se encuentran respaldadas mediante la documentación, los archivos y las evidencias del proyecto.
 
-## Demostración
+## Resultado esperado de la demo
 
-Durante la demo se mostrará el modelo dimensional, la infraestructura desplegada en AWS, la conexión remota con PostgreSQL y el funcionamiento de los cuatro dashboards de Power BI.
-
-Los datos utilizados son ficticios y tienen fines académicos.
+Demostrar el funcionamiento integrado de la base de datos, el Data Warehouse, la infraestructura en AWS y los cuatro dashboards interactivos de Power BI.

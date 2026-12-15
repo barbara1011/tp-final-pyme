@@ -84,3 +84,18 @@ flowchart TD
     J --> M[Clientes]
     J --> N[Objetivos comerciales]
 ```
+## Publicación del informe en internet
+
+```mermaid
+flowchart TD
+    A["PostgreSQL en AWS EC2"] -->|Tunel SSH| B["Power BI Desktop"]
+    B -->|Publicacion| C["Power BI Service"]
+    C -->|Autenticacion y permisos| D["Usuarios finales"]
+    B --> E["Archivo PBIX en GitHub"]
+```
+
+El informe fue publicado correctamente en Power BI Service.
+El acceso de terceros depende de los permisos y licencias
+disponibles en la organización.
+
+```

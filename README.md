@@ -2,7 +2,8 @@
 
 ## 1. Descripción del proyecto
 
-El proyecto consiste en el desarrollo de una solución orientada al análisis de la actividad comercial de una PyME de indumentaria.
+El proyecto consiste en el desarrollo de una solución de Business Intelligence orientada al análisis de la actividad comercial de una PyME de indumentaria.
+
 La solución integra una base de datos transaccional (OLTP), un proceso de extracción, transformación y carga de datos (ETL), un Data Warehouse (OLAP), informes interactivos en Power BI y un despliegue en la infraestructura de AWS.
 
 ## 2. Objetivos
@@ -17,19 +18,21 @@ La solución integra una base de datos transaccional (OLTP), un proceso de extra
 
 ## 3. Tecnologías utilizadas
 
-| Tecnología | Función |:
-| PostgreSQL 17.12 | Motor de base de datos |;
-| pgAdmin 4 | Administración y consultas SQL |;
-| SQL | Transformación y validación de datos |;
-| DAX Studio | Extracción de datos |;
-| Power BI Desktop | Visualización y análisis |;
-| DAX | Medidas e indicadores comerciales |;
-| AWS EC2 | Infraestructura en la nube |;
-| Amazon Linux 2023 | Sistema operativo del servidor |;
-| Docker 25.0.14 | Contenedorización |;
-| Docker Compose 2.39.4 | Configuración del despliegue |;
-| SSH | Conexión remota cifrada |;
-| GitHub | Control de versiones y documentación |.
+| Tecnología | Función |
+|---|---|
+| PostgreSQL 17.12 | Motor de base de datos |
+| pgAdmin 4 | Administración y consultas SQL |
+| SQL | Transformación y validación de datos |
+| DAX Studio | Extracción de datos |
+| Power BI Desktop | Visualización y análisis |
+| DAX | Medidas e indicadores comerciales |
+| Power Query | Conexión y preparación de datos |
+| AWS EC2 | Infraestructura en la nube |
+| Amazon Linux 2023 | Sistema operativo del servidor |
+| Docker 25.0.14 | Contenedorización |
+| Docker Compose 2.39.4 | Configuración del despliegue |
+| SSH | Conexión remota cifrada |
+| GitHub | Control de versiones y documentación |
 
 ## 4. Arquitectura de la solución
 
@@ -37,7 +40,7 @@ El flujo de procesamiento de datos se organiza en las siguientes etapas:
 
 1. Extracción de los datos disponibles mediante DAX Studio.
 2. Importación de archivos CSV al esquema staging.
-3. Transformación de la base transaccional.
+3. Transformación y reconstrucción de la base transaccional.
 4. Carga de los datos en el Data Warehouse.
 5. Validación de integridad y consistencia.
 6. Migración de PostgreSQL a AWS EC2 mediante Docker.
@@ -47,11 +50,12 @@ El flujo de procesamiento de datos se organiza en las siguientes etapas:
 
 La base de datos pyme_ropa contiene 37 tablas distribuidas en tres esquemas.
 
-| Esquema | Función | Tablas |:
-| staging | Preparación y recuperación de datos | 9 |;
-| public | Modelo transaccional OLTP | 19 |;
-| dw | Modelo analítico OLAP | 9 |;
-| Total | | 37 |.
+| Esquema | Función | Tablas |
+|---|---|---:|
+| staging | Preparación y recuperación de datos | 9 |
+| public | Modelo transaccional OLTP | 19 |
+| dw | Modelo analítico OLAP | 9 |
+| Total | | 37 |
 
 ## 6. Modelo dimensional
 
@@ -76,21 +80,22 @@ La granularidad de la tabla de hechos corresponde a una línea de venta.
 
 ## 7. Indicadores comerciales
 
-| Indicador | Resultado |:
-| Líneas de venta | 8.956 |;
-| Tickets | 2.983 |;
-| Unidades vendidas | 9.835 |;
-| Clientes registrados | 496 |;
-| Clientes activos | 427 |;
-| Ventas totales | $318.391.771,84 |;
-| Costo total | $129.072.050,84 |;
-| Margen bruto | $189.319.721,00 |;
-| Margen porcentual | 59,46 % |;
-| Ticket promedio | $106.735,42 |;
-| Gasto promedio por cliente | $745.648,18 |;
-| Frecuencia de compra | 6,99 |;
-| Crecimiento interanual comparable | 1,82 % |;
-| Cumplimiento del objetivo de ventas | 92,26 % |.
+| Indicador | Resultado |
+|---|---:|
+| Líneas de venta | 8.956 |
+| Tickets | 2.983 |
+| Unidades vendidas | 9.835 |
+| Clientes registrados | 496 |
+| Clientes activos | 427 |
+| Ventas totales | $318.391.771,84 |
+| Costo total | $129.072.050,84 |
+| Margen bruto | $189.319.721,00 |
+| Margen porcentual | 59,46 % |
+| Ticket promedio | $106.735,42 |
+| Gasto promedio por cliente | $745.648,18 |
+| Frecuencia de compra | 6,99 |
+| Crecimiento interanual comparable | 1,82 % |
+| Cumplimiento del objetivo de ventas | 92,26 % |
 
 Los principales indicadores fueron contrastados entre el modelo transaccional, el modelo analítico, PostgreSQL local, PostgreSQL en AWS y Power BI.
 
@@ -126,31 +131,35 @@ La base de datos fue desplegada en una instancia EC2 con las siguientes caracter
 - Almacenamiento persistente.
 - Utilización del plan gratuito de AWS y sus créditos disponibles.
 
-La migración se realizó mediante un respaldo completo de PostgreSQL, verificando posteriormente la estructura y los indicadores comerciales.
-
 ## 10. Conexión remota
 
 El acceso a PostgreSQL desde pgAdmin y Power BI se realiza mediante un túnel SSH.
 
-| Parámetro | Configuración |:
-| Host local | 127.0.0.1 |;
-| Puerto local | 5434 |;
-| Puerto remoto PostgreSQL | 5432 |;
-| Base de datos | pyme_ropa |;
-| Usuario de lectura | powerbi_lector |.
+| Parámetro | Configuración |
+|---|---|
+| Host local | 127.0.0.1 |
+| Puerto local | 5434 |
+| Puerto remoto PostgreSQL | 5432 |
+| Base de datos | pyme_ropa |
+| Usuario de lectura | powerbi_lector |
+
+No se requiere exponer públicamente el puerto de PostgreSQL.
+
+Las credenciales reales y las claves privadas se mantienen fuera del repositorio.
 
 ## 11. Organización del repositorio
 
-| Archivo o carpeta | Contenido |:
-| README.md | Presentación general del proyecto |;
-| .gitignore | Exclusión de archivos privados |;
-| .env.example | Plantilla de variables de entorno |;
-| compose.yaml | Configuración de Docker Compose |;
-| sql/ | Exportación definitiva y consultas de validación |;
-| backups/ | Respaldo de PostgreSQL |;
-| powerbi/ | Informe de Business Intelligence |;
-| evidencias/ | Evidencias del desarrollo y despliegue |;
-| documentacion/ | Documentación técnica del proyecto |.
+| Archivo o carpeta | Contenido |
+|---|---|
+| README.md | Presentación general del proyecto |
+| .gitignore | Exclusión de archivos privados |
+| .env.example | Plantilla de variables de entorno |
+| compose.yaml | Configuración de Docker Compose |
+| sql/ | Exportación definitiva y consultas de validación |
+| backups/ | Respaldo de PostgreSQL |
+| powerbi/ | Informe de Business Intelligence |
+| evidencias/ | Evidencias del desarrollo y despliegue |
+| documentacion/ | Documentación técnica del proyecto |
 
 ## 12. Validaciones realizadas
 
@@ -169,3 +178,4 @@ El acceso a PostgreSQL desde pgAdmin y Power BI se realiza mediante un túnel SS
 La solución desarrollada permite integrar el almacenamiento transaccional, el procesamiento analítico y la visualización de información comercial en un entorno de computación en la nube.
 
 Los resultados obtenidos permiten demostrar la consistencia de los principales indicadores entre los diferentes componentes del proyecto.
+

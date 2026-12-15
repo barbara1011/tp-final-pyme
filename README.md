@@ -179,3 +179,24 @@ La solución desarrollada permite integrar el almacenamiento transaccional, el p
 
 Los resultados obtenidos permiten demostrar la consistencia de los principales indicadores entre los diferentes componentes del proyecto.
 
+## Acceso al dashboard
+
+El informe de Business Intelligence se encuentra publicado
+en Power BI Service.
+
+https://app.powerbi.com/links/xE1tltu3XN?ctid=35e9cd03-43d0-4947-b582-a6965c4cb674&pbi_source=linkShare
+
+### Condiciones de acceso
+
+- Requiere autenticación mediante una cuenta Microsoft compatible.
+- La publicación pública se encuentra restringida por la
+  configuración administrativa de la organización.
+
+### Alternativa de acceso
+
+El archivo PBIX se encuentra disponible en la carpeta powerbi
+del repositorio y puede abrirse mediante Power BI Desktop.
+
+Las instrucciones para establecer la conexión con PostgreSQL
+en AWS se encuentran en el manual de instalación.
+

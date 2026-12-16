@@ -1,8 +1,8 @@
-# Trabajo Final — Business Intelligence para una PyME de indumentaria
+# Trabajo Final — Análisis de datos para una PyME de ropa
 
 ## 1. Descripción del proyecto
 
-El proyecto consiste en el desarrollo de una solución de Business Intelligence orientada al análisis de la actividad comercial de una PyME de indumentaria.
+El proyecto consiste en el desarrollo de una solución orientada al análisis de la actividad comercial de una PyME de ropa.
 
 La solución integra una base de datos transaccional (OLTP), un proceso de extracción, transformación y carga de datos (ETL), un Data Warehouse (OLAP), informes interactivos en Power BI y un despliegue en la infraestructura de AWS.
 

@@ -184,7 +184,7 @@ Los resultados obtenidos permiten demostrar la consistencia de los principales i
 El informe de Business Intelligence se encuentra publicado
 en Power BI Service.
 
-https://app.powerbi.com/links/xE1tltu3XN?ctid=35e9cd03-43d0-4947-b582-a6965c4cb674&pbi_source=linkShare
+[Visualizar dashboard interactivo en Power BI](https://app.powerbi.com/view?r=eyJrIjoiZmQ5NTliODUtOWRlYy00ZGFmLWI3YTMtNWE3N2YzYWM5YWVmIiwidCI6IjQ0ODlmOWZiLTc3ZDgtNGE0Ny1iNzcxLWQwY2Y3OGQxNjJiMCIsImMiOjR9)
 
 ### Condiciones de acceso
 

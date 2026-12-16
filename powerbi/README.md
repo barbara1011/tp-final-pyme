@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Informe de Business Intelligence desarrollado para una PyME de indumentaria, utilizando un modelo dimensional y medidas DAX.
+Informe de Business Intelligence desarrollado para una PyME de ropa, utilizando un modelo dimensional y medidas DAX.
 
 ## Páginas del informe
 
@@ -34,3 +34,6 @@ Informe de Business Intelligence desarrollado para una PyME de indumentaria, uti
 | Clientes activos | 427 |
 | Crecimiento interanual comparable | 1,82 % |
 | Cumplimiento de objetivos comparables | 92,26 % |
+
+## Acceso remoto
+[Visualizar dashboard interactivo en Power BI](https://app.powerbi.com/view?r=eyJrIjoiZmQ5NTliODUtOWRlYy00ZGFmLWI3YTMtNWE3N2YzYWM5YWVmIiwidCI6IjQ0ODlmOWZiLTc3ZDgtNGE0Ny1iNzcxLWQwY2Y3OGQxNjJiMCIsImMiOjR9)
